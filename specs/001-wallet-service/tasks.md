@@ -57,7 +57,7 @@ Freeze `main:app`, `create_app(database_url=None)`, and pytest fixtures `databas
 
 ### Phase 7 - US5 Reproduce and review the submission (P2)
 
-- [ ] T009 [P] [US5] After T002, create `Dockerfile`, `.dockerignore` and `compose.yaml` for one Uvicorn worker on port 8000 with `sqlite:////data/wallet.db` and a named volume at /data. Verify `docker compose config`.
+- [X] T009 [P] [US5] After T002, create `Dockerfile`, `.dockerignore` and `compose.yaml` for one Uvicorn worker on port 8000 with `sqlite:////data/wallet.db` and a named volume at /data. Verify `docker compose config`.
 - [X] T010 [P] [US5] After T002, implement `docs.py` and `.github/workflows/ci.yml`. Run independent lint and pytest jobs on pushes and pull requests. Require both successes and a default-branch push for Pages deployment. Follow plan.md permissions and concurrency rules. In the Pages job check out the commit, set up Python 3.12 and install requirements.txt. Export app.openapi() offline, render API and project docs including `.specify/memory/constitution.md`, rewrite relative links, validate links and four operations, then upload and deploy only site/.
 - [X] T011 [P] [US5] After T002, draft `README.md` with prerequisites, one-command startup, tests, examples, architecture, SQLite locking, future PostgreSQL/MySQL differences, limitations, progress, unfinished work and "What I Would Do Differently". Keep deployment claims evidence-based.
 
@@ -111,14 +111,14 @@ first. Finish US5 for submission. External backend hosting is outside this queue
   competing debits, same-key races, rollback at credit and outcome insertion,
   BEGIN and COMMIT timeouts, overflow, refusal replay and restart.
   Starlette emitted one AnyIO deprecation warning. No test failures.
-- T009 and T012 remain open for Docker validation. Compose and Docker files exist.
-  Parsed YAML and checked volume and port mappings. Docker was unavailable.
+- T009 passed Compose config, rebuild and startup. Inside the container, all
+  38 tests and Ruff passed. T012 still needs a volume persistence check.
   Ran T013 after substitute integration using two independent Uvicorn starts on
   one temporary file. Verified four paths, 60/40 balances, replay, conflict and
   refusal over HTTP. This does not verify volume retention across container recreation.
 - T010-T011 (FR-009, VII-VIII). Workflow and README written. Checked job dependencies
   and built the static site with all four operations and local links validated.
 - T014 remains open. Reviewed 20 scenarios and edge cases. Core wallet checks passed.
-  US5, SC-005 and the delivery portions of FR-008/009 require Compose execution
+  US5, SC-005 and the delivery portions of FR-008/009 require volume verification
   and hosted evidence for push and PR jobs, blocked deployment on failure and
   public Pages links after a successful default-branch push. No publication claimed.

@@ -15,6 +15,12 @@ docker compose up --build
 Open [interactive docs](http://localhost:8000/docs). Compose keeps SQLite in a
 named volume mounted at /data. Keep that volume when recreating containers.
 
+## Test the running container
+
+After changing source or tests, rebuild with `docker compose up -d --build wallet`.
+Run `docker compose exec wallet python -m pytest -q` from the repository root.
+The tests use temporary SQLite files separate from the wallet volume.
+
 ## Try it
 
 In a second terminal with curl and jq, run this example once with fresh keys.
@@ -87,9 +93,9 @@ SQLite file preserved balances and replay results. The static site built locally
 with links and four operations checked. The API reference loads Swagger UI from
 jsDelivr and disables request execution.
 
-Docker was unavailable. YAML and volume mappings were checked statically.
-`docker compose config`, container startup and volume retention after recreation
-remain unverified. GitHub Actions and Pages have not been verified remotely.
+Compose configuration, image rebuild and startup passed. Inside the rebuilt
+container all 38 tests and Ruff passed. Volume retention across recreation
+remains unverified. GitHub Actions and Pages have not been verified remotely.
 Set the Pages source to GitHub Actions. The workflow runs lint and tests in
 parallel on pushes and pull requests. Only a successful default-branch push
 can publish the static site. See the [validation guide](specs/001-wallet-service/quickstart.md).
