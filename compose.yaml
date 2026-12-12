@@ -1,0 +1,12 @@
+services:
+  wallet:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/wallet.db
+    volumes:
+      - wallet-data:/data
+
+volumes:
+  wallet-data:
